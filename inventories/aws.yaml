@@ -234,6 +234,9 @@ controller_inventory_sources:
         Windows: platform_details is match('Windows')
         Linux: platform_details is not match('Windows')
         AWS: true
+        tag_SupportTeam_hts_sre_hearst_com: >- 
+          'hts.sre@hearst.com' in
+          (tags.SupportTeam | default('') | string | lower)
         hts_aws_com_std_app_security_tooling_prod: true
 
   - name: hts-aws-com-std-app-prodtest-prod
