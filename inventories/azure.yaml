@@ -924,6 +924,75 @@ controller_inventory_sources:
         Azure: true
         SHARED_REGION_WEST_US2: true
 
+  - name: HearstTechnologyServices-Automation-Prod
+    organization: HTS SRE
+    inventory: Azure
+    source: azure_rm
+    credential: "Azure Inventory - HearstTechnologyServices-Automation-Prod"
+    execution_environment: "Default execution environment"
+    overwrite: true
+    overwrite_vars: true
+    update_on_launch: false
+    verbosity: 1
+    source_vars:
+      <<: *azure_source_vars
+      aap_subscription_id: "b9440839-362f-4879-8b8e-473efcdd9fc5"
+      conditional_groups:
+        Windows: >-
+          image.offer | default('') is match('WindowsServer') or os_profile.system |
+          default('') | lower == 'windows'
+        Linux: >-
+          image.offer | default('') is not match('WindowsServer') and os_profile.system |
+          default('') | lower != 'windows'
+        Azure: true
+        HearstTechnologyServices-Automation-Prod: true
+
+  - name: hts-azr-com-std-app-htsdata-nonprod
+    organization: HTS SRE
+    inventory: Azure
+    source: azure_rm
+    credential: "Azure Inventory - hts-azr-com-std-app-htsdata-nonprod"
+    execution_environment: "Default execution environment"
+    overwrite: true
+    overwrite_vars: true
+    update_on_launch: false
+    verbosity: 1
+    source_vars:
+      <<: *azure_source_vars
+      aap_subscription_id: "ea619d87-7f5f-4b7c-89f0-2d7bbb514537"
+      conditional_groups:
+        Windows: >-
+          image.offer | default('') is match('WindowsServer') or os_profile.system |
+          default('') | lower == 'windows'
+        Linux: >-
+          image.offer | default('') is not match('WindowsServer') and os_profile.system |
+          default('') | lower != 'windows'
+        Azure: true
+        hts-azr-com-std-app-htsdata-nonprod: true
+
+  - name: fdbuk-azr-std-app-exeter-prod
+    organization: HTS SRE
+    inventory: Azure
+    source: azure_rm
+    credential: "Azure Inventory - fdbuk-azr-std-app-exeter-prod"
+    execution_environment: "Default execution environment"
+    overwrite: true
+    overwrite_vars: true
+    update_on_launch: false
+    verbosity: 1
+    source_vars:
+      <<: *azure_source_vars
+      aap_subscription_id: "abfa454d-f75b-41e8-bca8-c27a422876ff"
+      conditional_groups:
+        Windows: >-
+          image.offer | default('') is match('WindowsServer') or os_profile.system |
+          default('') | lower == 'windows'
+        Linux: >-
+          image.offer | default('') is not match('WindowsServer') and os_profile.system |
+          default('') | lower != 'windows'
+        Azure: true
+        fdbuk-azr-std-app-exeter-prod: true
+
 controller_inventory_sources_update:
   - name: HBM_FDB_PROD
     organization: HTS SRE
